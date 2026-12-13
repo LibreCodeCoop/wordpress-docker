@@ -20,3 +20,14 @@ setup() {
   [ "$status" -eq 0 ]
   [ "$output" -eq 1 ]
 }
+
+@test "Renovate can propose WordPress base upgrades without auto-merging" {
+  jq -e '
+    [.packageRules[] | select(
+      ((.matchManagers // []) | index("custom.regex")) != null and
+      ((.matchPackageNames // []) | index("wordpress")) != null
+    )] |
+    length == 1 and .[0].enabled != false and
+    .[0].automerge == false and (.[0] | has("matchUpdateTypes") | not)
+  ' renovate.json
+}
