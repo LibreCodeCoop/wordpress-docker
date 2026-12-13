@@ -15,7 +15,8 @@ RUN apt-get install -y \
 COPY --from=mlocati/php-extension-installer:2.13.2@sha256:4fd45396c16685266d32bf147a24ecd5e81029d3820295895bf4a90131190ac9 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions \
     xdebug \
-    intl
+    intl \
+    ftp
 
 # Install wp-cli
 RUN curl -fsSL https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar --output /usr/bin/wp \
