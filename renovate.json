@@ -35,11 +35,7 @@
       "matchPackageNames": [
         "wordpress"
       ],
-      "matchUpdateTypes": [
-        "major",
-        "minor"
-      ],
-      "enabled": false
+      "automerge": false
     },
     {
       "matchManagers": [
