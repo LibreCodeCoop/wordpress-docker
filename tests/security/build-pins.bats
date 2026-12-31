@@ -10,10 +10,18 @@ setup() {
 }
 
 @test "images copied into the WordPress image are pinned by digest" {
-	run grep -nE '^COPY --from=' .docker/wordpress/Dockerfile
+	local dockerfile=.docker/wordpress/Dockerfile source
+	local pinned='[^ ]+:[^ @]+@sha256:[a-f0-9]{64}'
+	run sed -nE 's/^COPY --from=([^ ]+) .*/\1/p' "${dockerfile}"
 	[ "${status}" -eq 0 ]
-	run grep -nvE '^COPY --from=[^ ]+:[^ @]+@sha256:[a-f0-9]{64} ' <(grep -E '^COPY --from=' .docker/wordpress/Dockerfile)
-	[ "${status}" -eq 1 ]
+	[ -n "${output}" ]
+	while read -r source; do
+		# Either the image itself, or a stage that starts from a pinned image.
+		[[ "${source}" =~ ^${pinned}$ ]] || grep -qE "^FROM ${pinned} AS ${source}$" "${dockerfile}" || {
+			echo "not pinned by digest: ${source}"
+			return 1
+		}
+	done <<< "${output}"
 }
 
 @test "WP-CLI is downloaded from a release and verified" {
