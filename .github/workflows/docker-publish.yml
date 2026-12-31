@@ -23,7 +23,7 @@ jobs:
     name: Build and push image
     runs-on: ubuntu-latest
     env:
-      WORDPRESS_BASE_IMAGE: wordpress:7.2.0-php8.3-fpm@sha256:fcaf82ab23983b7fc35c76a513dcc9fb12bd9cde7a8ce2f1485bbf16169f22a2
+      WORDPRESS_BASE_IMAGE: wordpress:7.2.0-php8.3-fpm@sha256:ac9f7f5b84758ce643e229e1ba76e736c36d8d91bfc52b3aa5600133494102f7
     permissions:
       contents: read
       packages: write
